@@ -720,39 +720,41 @@ body{overscroll-behavior-y:none}
 
 </style>
 <style id="lg-skin">
-/* ===== liquid-glass-ui skill: next 版底栏（强化版） ===== */
+/* ===== liquid-glass-ui skill: 与演示页一致的底栏 ===== */
 .m-tabbar{
-  bottom:calc(18px + env(safe-area-inset-bottom,0px));
-  width:calc(100% - 64px);max-width:420px;height:58px;border-radius:29px;
-  border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);
-  box-shadow:0 22px 48px -22px rgba(4,10,26,.6),inset 0 1px 0 color-mix(in srgb,#fff 52%,transparent);
-  overflow:hidden;
+  bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  width:min(400px, calc(100% - 56px));max-width:400px;height:64px;border-radius:32px;
+  border:0;background:none;box-shadow:none;
 }
 .m-tabbar::before{
-  background:color-mix(in srgb,var(--panel-solid) 34%,transparent);
-  -webkit-backdrop-filter:blur(22px) saturate(1.8);
-  backdrop-filter:url(#lg-lens) blur(22px) saturate(1.8);
+  border-radius:inherit;
+  background:rgba(24,25,30,.42);
+  -webkit-backdrop-filter:blur(16px) saturate(1.35);
+  backdrop-filter:url(#lg-lens) blur(0.25px) contrast(1.1) brightness(1.03) saturate(1.15);
+  box-shadow:0 4px 8px rgba(0,0,0,.25),inset 0 -10px 25px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.35);
 }
-.m-tabbar.no-lens::before{backdrop-filter:blur(22px) saturate(1.8)}
-.m-tabbar::after{
-  content:"";position:absolute;left:1px;right:1px;top:1px;height:46%;border-radius:28px 28px 0 0;
-  background:linear-gradient(to bottom,color-mix(in srgb,#fff 18%,transparent),transparent);
-  pointer-events:none;z-index:0;
-}
+.m-tabbar.no-lens::before{backdrop-filter:blur(18px) saturate(1.3)}
+.m-tabbar::after{content:none}
 .m-tabbar .lg-ind{
-  position:absolute;top:5px;bottom:5px;left:0;width:60px;border-radius:999px;
-  background:color-mix(in srgb,var(--ink) 15%,transparent);
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 20%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 42%,transparent);
-  transition:transform .42s cubic-bezier(.22,1.25,.36,1),width .2s ease;
+  position:absolute;top:6px;bottom:6px;left:0;width:60px;border-radius:999px;
+  background:rgba(255,255,255,.16);
+  box-shadow:0 -6px 14px inset rgba(0,0,0,.12),0 1px 0 rgba(255,255,255,.4);
+  transition:transform .45s cubic-bezier(.22,1.4,.36,1),width .2s ease;
   pointer-events:none;z-index:1;
 }
-.m-tab{z-index:2}
+.m-tab{color:rgba(255,255,255,.72);z-index:2}
+.m-tab.on{color:#fff;font-weight:600}
+.m-tab svg{transition:transform .25s cubic-bezier(.22,1.4,.36,1)}
+.m-tab.on svg{transform:scale(1.12)}
 .m-tab.on::before{display:none}
-[data-theme="light"] .m-tabbar{border-color:rgba(24,40,96,.16);box-shadow:0 22px 48px -22px rgba(30,45,110,.3),inset 0 1px 0 rgba(255,255,255,.9)}
-[data-theme="light"] .m-tabbar::before{background:color-mix(in srgb,#fff 42%,transparent)}
-[data-theme="light"] .m-tabbar::after{background:linear-gradient(to bottom,rgba(255,255,255,.55),transparent)}
-[data-theme="light"] .m-tabbar .lg-ind{background:color-mix(in srgb,#000 7%,transparent);box-shadow:inset 0 0 0 1px rgba(24,40,96,.12),inset 0 1px 0 rgba(255,255,255,.8)}
-@media (prefers-reduced-motion:reduce){.m-tabbar .lg-ind{transition:none}}
+[data-theme="light"] .m-tabbar::before{
+  background:rgba(255,255,255,.58);
+  box-shadow:0 6px 18px rgba(20,30,60,.16),inset 0 -8px 20px rgba(0,0,0,.05),inset 0 1px 0 rgba(255,255,255,.85);
+}
+[data-theme="light"] .m-tabbar .lg-ind{background:rgba(0,0,0,.06);box-shadow:inset 0 -6px 14px rgba(0,0,0,.05),0 1px 0 rgba(255,255,255,.7)}
+[data-theme="light"] .m-tab{color:rgba(20,25,40,.62)}
+[data-theme="light"] .m-tab.on{color:#111}
+@media (prefers-reduced-motion:reduce){.m-tabbar .lg-ind,.m-tab svg{transition:none}}
 </style>
 </head>
 <body>
